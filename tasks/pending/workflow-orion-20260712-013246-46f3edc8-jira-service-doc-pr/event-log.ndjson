@@ -1,0 +1,4 @@
+{"event":"workflow.run.created","run_id":"workflow-orion-20260712-013246-46f3edc8-jira-service-doc-pr","template":"jira-service-doc-pr","ts":"2026-07-12T06:37:04+05:00"}
+{"event":"task.materialized","run_id":"workflow-orion-20260712-013246-46f3edc8-jira-service-doc-pr","ts":"2026-07-12T06:37:04+05:00"}
+{"event":"jira.context.loaded","title":"Jira context","ts":"2026-07-12T06:37:04+05:00"}
+{"event":"confluence.page.read","title":"Canonical service documentation","ts":"2026-07-12T06:37:04+05:00"}
