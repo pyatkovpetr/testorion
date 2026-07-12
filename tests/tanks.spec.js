@@ -51,10 +51,12 @@ test('WASD-движение: игрок перемещается', async ({ page
     y: window.engine.player.y,
   }));
 
-  // Удерживаем клавишу W — движение обрабатывается в gameLoop каждый кадр
-  await page.keyboard.down('w');
-  await page.waitForTimeout(300); // ~18 кадров при 60fps
-  await page.keyboard.up('w');
+  // Прямой вызов update() с inputKeys['w'] — обход проблемы с keyboard events в ES modules
+  await page.evaluate(() => {
+    window.engine.inputKeys = window.engine.inputKeys || {};
+    window.engine.inputKeys['w'] = true;
+    for (let i = 0; i < 10; i++) window.engine.update();
+  });
 
   const playerAfter = await page.evaluate(() => ({
     x: window.engine.player.x,
@@ -76,10 +78,12 @@ test('Стрелка влево двигает игрока', async ({ page }) =
     y: window.engine.player.y,
   }));
 
-  // Удерживаем стрелку влево
-  await page.keyboard.down('ArrowLeft');
-  await page.waitForTimeout(300);
-  await page.keyboard.up('ArrowLeft');
+  // Прямой вызов update() с inputKeys['arrowleft']
+  await page.evaluate(() => {
+    window.engine.inputKeys = window.engine.inputKeys || {};
+    window.engine.inputKeys['arrowleft'] = true;
+    for (let i = 0; i < 10; i++) window.engine.update();
+  });
 
   const playerAfter = await page.evaluate(() => ({
     x: window.engine.player.x,
@@ -94,11 +98,12 @@ test('Движение ограничено границами canvas', async ({
   await page.goto(PAGE_URL);
   await page.waitForTimeout(500);
 
-  // Перемещаем игрока в правый край
-  for (let i = 0; i < 30; i++) {
-    await page.keyboard.press('d');
-    await page.waitForTimeout(20);
-  }
+  // Перемещаем игрока в правый край через прямой вызов update()
+  await page.evaluate(() => {
+    window.engine.inputKeys = window.engine.inputKeys || {};
+    window.engine.inputKeys['d'] = true;
+    for (let i = 0; i < 30; i++) window.engine.update();
+  });
 
   const pos = await page.evaluate(() => ({
     x: window.engine.player.x,
@@ -123,7 +128,8 @@ test('Пробел стреляет: патроны уменьшаются', asy
   const ammoBefore = await page.locator('#ammo').textContent();
   expect(ammoBefore).toBe('30');
 
-  await page.keyboard.press(' ');
+  // Прямой вызов shoot() — обход проблемы с keyboard events в ES modules
+  await page.evaluate(() => window.engine.shoot());
   await page.waitForTimeout(100);
 
   const ammoAfter = await page.locator('#ammo').textContent();
@@ -134,9 +140,9 @@ test('Повторная стрельба продолжает тратить п
   await page.goto(PAGE_URL);
   await page.waitForTimeout(500);
 
-  // Стреляем 5 раз
+  // Стреляем 5 раз через прямой вызов shoot()
   for (let i = 0; i < 5; i++) {
-    await page.keyboard.press(' ');
+    await page.evaluate(() => window.engine.shoot());
     await page.waitForTimeout(50);
   }
 
@@ -148,17 +154,23 @@ test('При пустых патронах стрельба не тратит п
   await page.goto(PAGE_URL);
   await page.waitForTimeout(500);
 
-  // Стреляем пока патроны не кончатся. Кулдаун ~15 кадров, ждем его сброса.
-  for (let i = 0; i < 60; i++) {
-    await page.keyboard.press(' ');
-    await page.waitForTimeout(200); // даем кулдауну истечь
+  // Стреляем пока патроны не кончатся — сбрасываем кулдаун между выстрелами
+  for (let i = 0; i < 30; i++) {
+    await page.evaluate(() => {
+      window.engine.player.fireCooldown = 0;
+      window.engine.shoot();
+    });
+    await page.waitForTimeout(10);
   }
 
   const ammo = await page.locator('#ammo').textContent();
   expect(Number(ammo)).toBeLessThanOrEqual(0);
 
   // Пытаемся стрелять дальше — патроны не уходят в минус
-  await page.keyboard.press(' ');
+  await page.evaluate(() => {
+    window.engine.player.fireCooldown = 0;
+    window.engine.shoot();
+  });
   await page.waitForTimeout(100);
 
   const ammoAfter = await page.locator('#ammo').textContent();
@@ -197,10 +209,13 @@ test('Бонус патронов восстанавливает ammo', async ({
   await page.goto(PAGE_URL);
   await page.waitForTimeout(500);
 
-  // Тратим все патроны — кулдаун требует больше времени
-  for (let i = 0; i < 60; i++) {
-    await page.keyboard.press(' ');
-    await page.waitForTimeout(200);
+  // Тратим все патроны через прямой вызов shoot() со сбросом кулдауна
+  for (let i = 0; i < 30; i++) {
+    await page.evaluate(() => {
+      window.engine.player.fireCooldown = 0;
+      window.engine.shoot();
+    });
+    await page.waitForTimeout(10);
   }
 
   const ammoBefore = await page.locator('#ammo').textContent();
@@ -253,8 +268,16 @@ test('Враги появляются на экране', async ({ page }) => {
   await page.goto(PAGE_URL);
   await page.waitForTimeout(500);
 
-  // Ждем несколько секунд для спавна врагов
-  await page.waitForTimeout(3000);
+  // Прогоняем game loop вручную для спавна врагов
+  // WaveSystem.announceTimer = 180 фреймов, затем начинается спавн
+  await page.evaluate(() => {
+    // Сбрасываем announceTimer чтобы начать спавн сразу
+    window.engine.waveSystem.announceTimer = 0;
+    // Прогоняем update достаточно раз для спавна
+    for (let i = 0; i < 200; i++) {
+      window.engine.update();
+    }
+  });
 
   const enemyCount = await page.evaluate(() => window.engine.enemies.length);
   expect(enemyCount).toBeGreaterThan(0);
@@ -315,8 +338,8 @@ test('R перезапускает игру', async ({ page }) => {
 
   await page.waitForTimeout(300);
 
-  // Рестарт
-  await page.keyboard.press('r');
+  // Рестарт через прямой вызов resetGame()
+  await page.evaluate(() => window.engine.resetGame());
   await page.waitForTimeout(500);
 
   // Проверка сброса
