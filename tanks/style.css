@@ -1,0 +1,181 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #222;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    touch-action: none; /* Предотвращаем скролл на мобильных */
+}
+
+.game-container {
+    text-align: center;
+    background: #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 18px;
+}
+
+.wave-display {
+    color: #FF9100;
+    font-weight: bold;
+    min-width: 80px;
+}
+
+.ammo-display {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.weapon-info {
+    color: #FFEB3B;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.high-score {
+    color: #FF9100;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+canvas {
+    border: 2px solid #555;
+    background: #1a1a1a;
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* =====================
+   МОБИЛЬНОЕ УПРАВЛЕНИЕ
+   ===================== */
+.touch-controls {
+    display: none; /* Скрыто на десктопе */
+    margin: 15px auto 10px;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.dpad-row {
+    display: flex;
+    gap: 5px;
+}
+
+.touch-btn {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #666;
+    border-radius: 12px;
+    background: rgba(60, 60, 60, 0.9);
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: background 0.1s;
+}
+
+.touch-btn:active, .touch-btn.active {
+    background: rgba(100, 100, 100, 0.95);
+    border-color: #999;
+    transform: scale(0.95);
+}
+
+.touch-btn.fire {
+    width: 100px;
+    height: 55px;
+    background: rgba(244, 67, 54, 0.7);
+    border-color: #f44336;
+    font-size: 16px;
+}
+
+.touch-btn.fire:active, .touch-btn.fire.active {
+    background: rgba(244, 67, 54, 0.95);
+}
+
+.controls {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.controls p {
+    margin: 5px 0;
+}
+
+.controls strong {
+    color: #fff;
+}
+
+/* =====================
+   АДАПТИВНОСТЬ
+   ===================== */
+@media (max-width: 850px), (max-height: 700px), (pointer: coarse) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-info {
+        font-size: 14px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    canvas {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .touch-controls {
+        display: flex;
+    }
+    
+    .controls {
+        display: none; /* Скрываем текстовые инструкции на мобильных */
+    }
+    
+    .weapon-info {
+        font-size: 14px;
+    }
+    
+    .high-score {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .touch-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+    
+    .touch-btn.fire {
+        width: 85px;
+        font-size: 14px;
+    }
+}

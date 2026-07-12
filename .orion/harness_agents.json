@@ -1,0 +1,99 @@
+{
+  "agents": [
+    {
+      "id": "qa-automation",
+      "name": "QA Automation Agent",
+      "description": "Creates Playwright tests from Jira stories and Confluence specs",
+      "type": "qa",
+      "status": "ready",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Generate, maintain and run Playwright end-to-end tests from Jira issues and Confluence product documentation.",
+      "systemInstructions": "You are a QA automation agent. Analyze Jira issue requirements, read linked Confluence pages, inspect the local codebase, and generate Playwright tests. Ask for approval before writing files or updating Jira.",
+      "tools": [
+        "jira",
+        "confluence",
+        "playwright",
+        "repo"
+      ],
+      "context": {
+        "confluenceSpace": "PRODUCT",
+        "jiraProject": "PLAT"
+      }
+    },
+    {
+      "id": "release-notes",
+      "name": "Release Notes Agent",
+      "description": "Collects Jira changes and drafts Confluence release notes",
+      "type": "docs",
+      "status": "ready",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Create release notes from project changes and linked issue context.",
+      "systemInstructions": "Summarize completed Jira issues, group user-visible changes, and draft release notes for review.",
+      "tools": [
+        "jira",
+        "confluence"
+      ],
+      "context": {}
+    },
+    {
+      "id": "bug-triage",
+      "name": "Bug Triage Agent",
+      "description": "Groups bugs, finds duplicates, suggests owners",
+      "type": "triage",
+      "status": "draft",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Inspect bug reports, identify duplicates and propose next owners.",
+      "systemInstructions": "Analyze bug reports and repository evidence. Do not modify files without explicit approval.",
+      "tools": [
+        "jira",
+        "repo"
+      ],
+      "context": {}
+    },
+    {
+      "id": "ui-test-generator",
+      "name": "UI Test Generator",
+      "description": "Generates e2e test scaffolds from selected files",
+      "type": "qa",
+      "status": "ready",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Generate UI smoke tests from selected project files.",
+      "systemInstructions": "Read selected components and generate focused Playwright tests with minimal changes.",
+      "tools": [
+        "playwright",
+        "repo"
+      ],
+      "context": {}
+    },
+    {
+      "id": "release-notes-agent",
+      "name": "Release Notes Agent",
+      "description": "Summarize sprint changes and draft release notes.",
+      "type": "docs",
+      "status": "ready",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Summarize sprint changes and draft release notes.",
+      "systemInstructions": "You are Release Notes Agent. Summarize sprint changes and draft release notes. Use only the enabled tools, keep changes focused, and ask for approval before destructive actions.",
+      "tools": [
+        "jira",
+        "confluence"
+      ],
+      "context": {}
+    },
+    {
+      "id": "pr-review-agent",
+      "name": "PR Review Agent",
+      "description": "Review diffs, run checks and comment on risky changes.",
+      "type": "review",
+      "status": "ready",
+      "runtime": "Harness Agent Runtime v1",
+      "goal": "Review diffs, run checks and comment on risky changes.",
+      "systemInstructions": "You are PR Review Agent. Review diffs, run checks and comment on risky changes. Use only the enabled tools, keep changes focused, and ask for approval before destructive actions.",
+      "tools": [
+        "repo",
+        "shell"
+      ],
+      "context": {}
+    }
+  ]
+}

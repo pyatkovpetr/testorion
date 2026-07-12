@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "id": "orion-20260707-020536-0a21792f",
+      "sessionId": "orion-20260707-020536-0a21792f",
+      "agentId": "ui-test-generator",
+      "title": "сделай тесты",
+      "status": "running",
+      "startedAt": 1783389936303,
+      "updatedAt": 1783389936303
+    },
+    {
+      "id": "orion-20260707-021043-a2687423",
+      "sessionId": "orion-20260707-021043-a2687423",
+      "agentId": "ui-test-generator",
+      "title": "продолжи",
+      "status": "running",
+      "startedAt": 1783390243767,
+      "updatedAt": 1783390243767
+    },
+    {
+      "id": "orion-20260707-021247-9ce3737f",
+      "sessionId": "orion-20260707-021247-9ce3737f",
+      "agentId": "ui-test-generator",
+      "title": "UI Test Generator",
+      "status": "running",
+      "startedAt": 1783390367117,
+      "updatedAt": 1783390367117
+    },
+    {
+      "id": "orion-20260707-103121-03bd5cad",
+      "sessionId": "orion-20260707-103121-03bd5cad",
+      "agentId": "qa-automation",
+      "title": "QA Automation Agent",
+      "status": "running",
+      "startedAt": 1783420281464,
+      "updatedAt": 1783420281464
+    }
+  ]
+}
