@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Танки - Игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-info">
+            <div class="score">Очки: <span id="score">0</span></div>
+            <div class="wave-display">Волна: <span id="wave">1</span></div>
+            <div class="lives">Жизни: <span id="lives">3</span></div>
+            <div class="ammo-display">Патроны: <span id="ammo">30</span>/<span id="maxAmmo">30</span></div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="weapon-info">
+            Оружие: <span id="weaponName">Обычное</span>
+        </div>
+        <div class="high-score">🏆 Рекорд: <span id="highScore">0</span></div>
+        
+        <!-- Мобильное управление -->
+        <div class="touch-controls" id="touchControls">
+            <div class="dpad">
+                <button class="touch-btn up" data-key="up">▲</button>
+                <div class="dpad-row">
+                    <button class="touch-btn left" data-key="left">◄</button>
+                    <button class="touch-btn down" data-key="down">▼</button>
+                    <button class="touch-btn right" data-key="right">►</button>
+                </div>
+            </div>
+            <button class="touch-btn fire" data-key="fire">🔥 ОГОНЬ</button>
+        </div>
+        
+        <div class="controls">
+            <p><strong>Управление:</strong></p>
+            <p>WASD или стрелки — движение</p>
+            <p>Пробел — стрельба (тратит патроны!)</p>
+            <p>R — рестарт</p>
+            <p style="color: #FF9100;">🎁 Собирайте бонусы с врагов: A=патроны, R=скорострел, S=дробовик, P=пробивание, +=жизнь</p>
+        </div>
+    </div>
+    <script type="module" src="game.js"></script>
+</body>
+</html>

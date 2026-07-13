@@ -1,0 +1,2 @@
+{"event":"workflow.run.created","run_id":"workflow-20260709003744-chat-to-jira-github-pr","template":"chat-to-jira-github-pr","ts":"2026-07-09T05:37:44+05:00"}
+{"event":"task.materialized","run_id":"workflow-20260709003744-chat-to-jira-github-pr","ts":"2026-07-09T05:37:44+05:00"}

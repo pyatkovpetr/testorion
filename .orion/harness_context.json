@@ -1,0 +1,74 @@
+{
+  "context": [
+    {
+      "id": "file-package.json",
+      "kind": "file",
+      "title": "package.json",
+      "subtitle": "Project file"
+    },
+    {
+      "id": "jira-jira-issue",
+      "kind": "jira",
+      "title": "Jira issue",
+      "subtitle": "Added from chat"
+    },
+    {
+      "id": "confluence-confluence-page",
+      "kind": "confluence",
+      "title": "Confluence page",
+      "subtitle": "Added from chat"
+    },
+    {
+      "id": "file--users-petr-work-test-tests-tanks.spec.js",
+      "kind": "file",
+      "title": "/Users/petr/WORK/test/tests/tanks.spec.js",
+      "subtitle": "Editor file"
+    },
+    {
+      "id": "selection--users-petr-work-test-tests-tanks.spec.js",
+      "kind": "selection",
+      "title": "/Users/petr/WORK/test/tests/tanks.spec.js",
+      "subtitle": "Selected text",
+      "content": "t pos = await page.evaluate(() =\u003e ({\n    x: player.x,\n    y: player.y,\n  }));\n\n  // Игрок не может выйти за пределы canvas (width=800, player.width=40)\n  expect(pos.x).toBeLessThanOrEqual(760);\n  expect(pos.x).toBeGreaterThanOrEqual(0);\n  expect(pos.y).toBeLessThanOrEqual(570);\n  expect(pos.y).toBeGreaterThanOrEqual(0);\n});"
+    },
+    {
+      "id": "workflow-task",
+      "kind": "manual_task",
+      "title": "Workflow task",
+      "content": "выполни доработки по задаче https://privaterelay-team-d851fncr.atlassian.net/browse/SCRUM-11"
+    },
+    {
+      "id": "confluence-not-configured",
+      "kind": "confluence",
+      "title": "Not configured",
+      "subtitle": "Added from chat"
+    },
+    {
+      "id": "file--users-petr-work-test-tanks-index.html",
+      "kind": "file",
+      "title": "/Users/petr/WORK/test/tanks/index.html",
+      "subtitle": "Editor file"
+    },
+    {
+      "id": "workflow-confluence-space--mfs-and-type--page-order-by-lastmodified-desc",
+      "kind": "confluence",
+      "title": "Linked Confluence requirements",
+      "subtitle": "space = MFS AND type = page ORDER BY lastmodified DESC",
+      "content": "13 Confluence result(s):\n- 884741 [MFS/page] Задача на рефакторинг архитектуры — Игра «Танки» updated 2026-07-12T01:44:43.796Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/884741\n- 917505 [MFS/page] Документация доработки — Игра «Танки» updated 2026-07-11T16:13:06.736Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/917505\n- 753665 [MFS/page] Orion Coding Platinum service doc 20260711022307 updated 2026-07-11T02:34:23.022Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/753665/Orion+Coding+Platinum+service+doc+20260711022307\n- 720897 [MFS/page] Orion Coding Platinum requirement 20260711022307 updated 2026-07-11T02:23:08.557Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/720897/Orion+Coding+Platinum+requirement+20260711022307\n- 425985 [MFS/page] Orion Coding Platinum service doc 20260708195520 updated 2026-07-08T19:55:22.535Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/425985/Orion+Coding+Platinum+service+doc+20260708195520\n- 65729 [MFS/page] Orion Coding Platinum requirement 20260708195520 updated 2026-07-08T19:55:21.769Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/65729/Orion+Coding+Platinum+requirement+20260708195520\n- 393217 [MFS/page] Orion Coding Platinum service doc 20260708195005 updated 2026-07-08T19:50:07.793Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/393217/Orion+Coding+Platinum+service+doc+20260708195005\n- 65712 [MFS/page] Orion Coding Platinum requirement 20260708195005 updated 2026-07-08T19:50:06.657Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/65712/Orion+Coding+Platinum+requirement+20260708195005\n- 294931 [MFS/page] Orion CLI sandbox workflow smoke 20260708183147 updated 2026-07-08T18:31:50.041Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/294931/Orion+CLI+sandbox+workflow+smoke+20260708183147\n- 262342 [MFS/page] Шаблон — еженедельный отчет о статусе updated 2026-07-08T18:22:08.883Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/262342\n- 262329 [MFS/page] Шаблон — протоколы собраний updated 2026-07-08T18:22:08.793Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/262329\n- 262316 [MFS/page] Шаблон — план проекта updated 2026-07-08T18:22:08.691Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/pages/262316\n- 262260 [MFS/page] My first space updated 2026-07-08T18:22:08.982Z\n  url: https://privaterelay-team-m6z2hsc8.atlassian.net/wiki/spaces/MFS/overview"
+    },
+    {
+      "id": "workflow-jira-project--scrum-order-by-updated-desc",
+      "kind": "jira",
+      "title": "Jira context",
+      "subtitle": "project = SCRUM ORDER BY updated DESC",
+      "content": "11 issues (showing 11):\n- SCRUM-11 [К выполнению] Рефакторинг архитектуры «Танки»: разделение monolithic game.js на модульную класс-based архитектуру\n- SCRUM-10 [К выполнению] Orion live smoke service docs 20260711022307\n- SCRUM-9 [К выполнению] Orion live smoke linked Confluence 20260711022307\n- SCRUM-8 [К выполнению] Orion live smoke chat to Jira 20260711022307\n- SCRUM-7 [К выполнению] Orion live smoke service docs 20260708195520\n- SCRUM-6 [К выполнению] Orion live smoke linked Confluence 20260708195520\n- SCRUM-5 [К выполнению] Orion live smoke chat to Jira 20260708195520\n- SCRUM-4 [К выполнению] Orion live smoke service docs 20260708195005\n- SCRUM-3 [К выполнению] Orion live smoke linked Confluence 20260708195005\n- SCRUM-2 [К выполнению] Orion live smoke chat to Jira 20260708195005\n- SCRUM-1 [К выполнению] Orion CLI sandbox workflow smoke 20260708183147"
+    },
+    {
+      "id": "jira-project--scrum-order-by-updated-desc",
+      "kind": "jira",
+      "title": "Jira query",
+      "subtitle": "project = SCRUM ORDER BY updated DESC",
+      "content": "10 issues (showing 10):\n- SCRUM-10 [К выполнению] Orion live smoke service docs 20260711022307\n- SCRUM-9 [К выполнению] Orion live smoke linked Confluence 20260711022307\n- SCRUM-8 [К выполнению] Orion live smoke chat to Jira 20260711022307\n- SCRUM-7 [К выполнению] Orion live smoke service docs 20260708195520\n- SCRUM-6 [К выполнению] Orion live smoke linked Confluence 20260708195520\n- SCRUM-5 [К выполнению] Orion live smoke chat to Jira 20260708195520\n- SCRUM-4 [К выполнению] Orion live smoke service docs 20260708195005\n- SCRUM-3 [К выполнению] Orion live smoke linked Confluence 20260708195005\n- SCRUM-2 [К выполнению] Orion live smoke chat to Jira 20260708195005\n- SCRUM-1 [К выполнению] Orion CLI sandbox workflow smoke 20260708183147"
+    }
+  ]
+}
